@@ -635,6 +635,7 @@ export interface PodcastMedia {
 // ============================================================================
 
 export interface PodcastEpisode {
+  episodeImageUrl?: string | null
   libraryItemId: string
   podcastId: string
   id: string
@@ -692,6 +693,7 @@ export interface UpdatePodcastEpisodePayload {
 }
 
 export interface SearchPodcastEpisodeResult {
+  imageUrl?: string | null
   title?: string
   subtitle?: string
   description?: string
@@ -1652,6 +1654,7 @@ export interface DeviceInfo {
  * Playback session response from server
  */
 export interface PlaybackSession {
+  episodeImageUrl?: string | null
   id: string
   userId: string
   user?: {
@@ -1813,6 +1816,7 @@ interface RssPodcastChapter {
 }
 
 export interface RssPodcastEpisode {
+  imageUrl?: string | null
   title: string
   subtitle: string
   description: string
