@@ -3,6 +3,7 @@
 import ChangelogModal from '@/components/modals/ChangelogModal'
 import { useTypeSafeTranslations } from '@/hooks/useTypeSafeTranslations'
 import { useVersionData } from '@/hooks/useVersionData'
+import { forkBuild } from '@/lib/forkBuild'
 import { mergeClasses } from '@/lib/merge-classes'
 import { useState } from 'react'
 
@@ -17,6 +18,7 @@ export default function VersionFooter({ serverVersion, installSource, variant = 
   const [showChangelogModal, setShowChangelogModal] = useState(false)
   const versionData = useVersionData(serverVersion)
 
+  const displayVersion = forkBuild ? `v${serverVersion}-build.${forkBuild}` : `v${serverVersion}`
   const hasUpdate = !!versionData?.hasUpdate
   const githubTagUrl = versionData?.githubTagUrl
 
@@ -30,7 +32,7 @@ export default function VersionFooter({ serverVersion, installSource, variant = 
               className="text-foreground-muted hover:text-foreground font-mono text-xs underline"
               onClick={() => setShowChangelogModal(true)}
             >
-              v{serverVersion}
+              {displayVersion}
             </button>
             <p className="text-xxs text-foreground-subdued text-center italic">{installSource} react</p> {/* i18n-ignore */}
           </div>
@@ -50,10 +52,10 @@ export default function VersionFooter({ serverVersion, installSource, variant = 
     <>
       <button
         type="button"
-        className={mergeClasses('text-foreground-muted hover:text-foreground mb-1 w-full text-center font-mono text-xs leading-3 underline')}
+        className={mergeClasses('text-foreground-muted hover:text-foreground mb-1 w-full text-center font-mono text-xs leading-3 wrap-anywhere underline')}
         onClick={() => setShowChangelogModal(true)}
       >
-        v{serverVersion}
+        {displayVersion}
       </button>
       {hasUpdate && githubTagUrl ? (
         <a href={githubTagUrl} target="_blank" rel="noopener noreferrer" className="text-warning link-underline text-xxs block text-center leading-3">

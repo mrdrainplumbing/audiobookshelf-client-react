@@ -5,6 +5,7 @@ import ModalOuterContent from '@/components/modals/ModalOuterContent'
 import { useUser } from '@/contexts/UserContext'
 import { useTypeSafeTranslations } from '@/hooks/useTypeSafeTranslations'
 import { formatJsDate } from '@/lib/datefns'
+import { forkBuild, forkBuildDate } from '@/lib/forkBuild'
 import { sanitizeHtml } from '@/lib/html-utils'
 import type { VersionData } from '@/lib/version'
 import { marked } from 'marked'
@@ -37,11 +38,23 @@ export default function ChangelogModal({ isOpen, versionData, onClose }: Changel
   return (
     <Modal isOpen={isOpen} onClose={onClose} outerContent={outerContent}>
       <div className="max-h-[80vh] w-full overflow-x-hidden overflow-y-auto px-8 py-6">
+        {forkBuild && (
+          <section className="border-border mb-8 border-b pb-8">
+            <h2 className="pb-4 text-xl font-bold">
+              {t('HeaderForkBuild', { 0: forkBuild })}
+              {forkBuildDate && ` (${formatJsDate(forkBuildDate, dateFormat)})`}
+            </h2>
+            <ul className="list-disc space-y-1 ps-5">
+              <li>{t('MessageForkAutoMatch')}</li>
+              <li>{t('MessageForkEpisodeArtwork')}</li>
+            </ul>
+          </section>
+        )}
         {releaseSections.length > 0 ? (
           releaseSections.map(({ release, html, showDivider }) => (
             <div key={release.name} className="min-w-0">
               <p className="pb-4 text-xl font-bold wrap-break-word">
-                {t('HeaderChangelog')}{' '}
+                {t(forkBuild ? 'HeaderUpstream' : 'HeaderChangelog')}{' '}
                 <a href={`https://github.com/audiobookshelf/audiobookshelf/releases/tag/${release.name}`} target="_blank" rel="noopener noreferrer">
                   {release.name}
                 </a>{' '}
@@ -51,9 +64,9 @@ export default function ChangelogModal({ isOpen, versionData, onClose }: Changel
               {showDivider ? <div className="border-border my-8 border-b" /> : null}
             </div>
           ))
-        ) : (
+        ) : !forkBuild ? (
           <p className="text-foreground-muted py-8 text-center">{t('MessageNoChangelogAvailable')}</p>
-        )}
+        ) : null}
       </div>
     </Modal>
   )
